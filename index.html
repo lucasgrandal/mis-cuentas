@@ -30,6 +30,8 @@
       --shadow: 0 10px 30px rgba(0,0,0,.5); --wash: rgba(48,209,88,.16); --tile: rgba(255,255,255,.10); --tile-ink: rgba(255,255,255,.88); }
   }
   [hidden] { display: none !important; }
+  .fit { display: block; white-space: nowrap; overflow: hidden; text-overflow: clip; max-width: 100%; }
+  .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
     font: 17px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
@@ -65,7 +67,8 @@
 
   /* Selector de mes */
   .month { display: flex; align-items: center; justify-content: space-between; margin: 0 16px 16px; }
-  .month span { font-size: 17px; font-weight: 600; padding: 10px 18px; border-radius: 22px; }
+  .month span { font-size: 17px; font-weight: 600; padding: 10px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .month button { flex: none; }
   .month button { width: 44px; height: 44px; border-radius: 50%; border: .5px solid var(--glass-brd); color: var(--text);
     background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
     box-shadow: 0 4px 14px rgba(0,0,0,.08), inset 0 1px 0 var(--glass-hl); display: flex; align-items: center; justify-content: center; }
@@ -84,7 +87,9 @@
   .row .main { flex: 1; min-width: 0; }
   .row .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .sub { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-  .row .detail { color: var(--muted); }
+  .row .detail { color: var(--muted); flex: none; white-space: nowrap; }
+  .row .amt { flex: none; white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .row .main .title { display: block; }
   .row .chev { width: 7px; height: 12px; color: var(--muted); opacity: .6; flex: none; }
   .row.link { color: var(--accent); font-weight: 500; }
   .row.danger { color: var(--red); justify-content: center; font-weight: 500; }
@@ -95,21 +100,25 @@
   .empty { color: var(--muted); text-align: center; padding: 30px 20px; font-size: 15px; line-height: 1.4; }
 
   /* Rosco */
-  .donut-wrap { position: relative; width: 272px; height: 272px; margin: 0 auto; }
+  .donut-wrap { position: relative; width: min(272px, 76vw); aspect-ratio: 1; margin: 0 auto; }
+  .donut-wrap .center { inset: 21%; }
   .donut-wrap svg { width: 100%; height: 100%; overflow: visible; }
   .donut-wrap .seg { transition: opacity .25s; cursor: pointer; }
   .center { position: absolute; inset: 58px; border-radius: 50%; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+    align-items: center; justify-content: center; text-align: center; cursor: pointer; padding: 0 6px; }
+  .center > * { max-width: 100%; }
+  .center .c-lbl, .center .c-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .center .c-lbl { font-size: 14px; color: var(--muted); font-weight: 600; }
   .center .c-amt { font-family: var(--round); font-size: 30px; font-weight: 700; letter-spacing: -.6px; margin: 2px 0 1px; }
   .center .c-sub { font-size: 14px; color: var(--muted); font-family: var(--round); font-weight: 500; }
-  .center .c-left { font-size: 13px; font-weight: 700; margin-top: 8px; padding: 5px 12px; border-radius: 14px;
+  .center .c-left { font-size: 13px; font-weight: 700; margin-top: 8px; padding: 5px 12px; border-radius: 14px; white-space: nowrap; overflow: hidden;
     background: rgba(52,199,89,.14); font-family: var(--round); }
   .center .c-left.neg { background: rgba(255,59,48,.13); }
   .budget-bar { height: 8px; border-radius: 4px; background: var(--fill); margin: 18px 24px 0; overflow: hidden; }
   .budget-bar i { display: block; height: 100%; border-radius: 4px; background: var(--green); transition: width .4s; }
   .card-pad { padding: 22px 0 22px; }
-  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 16px 0; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; padding: 16px 0; }
+  .stats3 > div { min-width: 0; padding: 0 8px; }
   .stats3 > div + div { border-left: .5px solid var(--sep); }
   .stats3 .l { font-size: 13px; color: var(--muted); font-weight: 500; }
   .stats3 .v { font-size: 18px; font-weight: 700; margin-top: 3px; font-family: var(--round); }
@@ -124,13 +133,18 @@
   /* Barra de pestañas flotante + botón añadir */
   .tabbar { position: fixed; left: 14px; right: 88px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 64px;
     display: flex; padding: 4px; border-radius: 32px; z-index: 5; }
-  .tabbar button { flex: 1; background: none; border: 0; color: var(--text); display: flex; flex-direction: column;
+  .tabbar button { flex: 1; min-width: 0; background: none; border: 0; color: var(--text); display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 1px; font-size: 10px; font-weight: 600; border-radius: 28px;
     transition: background .25s, color .25s; }
-  .tabbar button svg { width: 25px; height: 25px; }
+  .tabbar button svg { width: 25px; height: 25px; flex: none; }
+  .tabbar button .tl { display: block; max-width: 100%; padding: 0 2px; white-space: nowrap; overflow: hidden; letter-spacing: -.2px; }
   .tabbar button.on { color: var(--accent); background: var(--fill); }
   .fab { position: fixed; right: 14px; bottom: calc(10px + env(safe-area-inset-bottom)); width: 64px; height: 64px; z-index: 5; }
   .fab svg { width: 26px; height: 26px; }
+  @media (max-width: 359px) {
+    .tabbar { right: 80px; height: 58px; } .fab { width: 58px; height: 58px; }
+    .tabbar button .tl { display: none; } .tabbar button svg { width: 27px; height: 27px; }
+  }
 
   /* Hojas flotantes */
   .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0); z-index: 10; pointer-events: none; transition: background .3s; }
@@ -141,25 +155,27 @@
     transition: transform .45s cubic-bezier(.2,.95,.25,1), visibility 0s .45s; display: flex; flex-direction: column; visibility: hidden; }
   .sheet-bg.open .sheet { transform: none; visibility: visible; transition-delay: 0s; }
   .sheet-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; padding: 14px 14px 10px; flex: none; }
-  .sheet-head h3 { margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
+  .sheet-head h3 { margin: 0; font-size: 17px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .sheet-head .glass-btn { background: var(--fill); border: 0; box-shadow: none; }
   .sheet-head .glass-btn.tint { background: var(--accent-strong); box-shadow: 0 6px 16px rgba(52,199,89,.35); }
   .sheet-body { overflow-y: auto; flex: 1; padding-bottom: 30px; -webkit-user-select: text; user-select: text; }
   .sheet .group { border-radius: 24px; }
 
   /* Formulario */
-  .amount-in { width: calc(100% - 32px); margin: 6px 16px 0; border: 0; background: none; border-radius: 0;
+  .amount-in { min-width: 0; width: calc(100% - 32px); margin: 6px 16px 0; border: 0; background: none; border-radius: 0;
     font-family: var(--round); font-size: 56px; font-weight: 700; letter-spacing: -1px; text-align: center; padding: 10px; color: var(--text); outline: none; }
   .amount-in::placeholder { color: var(--muted); opacity: .45; }
-  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 6px; padding: 18px 10px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 4px; padding: 18px 8px; }
   .cat-grid button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 7px;
-    font-size: 12px; font-weight: 500; color: var(--text); }
-  .cat-grid .tile { width: 58px; height: 58px; transition: transform .2s, background .2s, color .2s; }
+    font-size: 11.5px; font-weight: 500; color: var(--text); min-width: 0; padding: 0 2px; }
+  .cat-grid button span { display: block; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.1px; }
+  .cat-grid .tile { width: min(58px, 100%); height: auto; aspect-ratio: 1; transition: transform .2s, background .2s, color .2s; }
   .cat-grid button:active .tile { transform: scale(.92); }
   .cat-grid button.on .tile { background: var(--accent-strong); color: #fff; box-shadow: 0 6px 16px rgba(52,199,89,.35); }
   .cat-grid button.on span { font-weight: 700; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
   .chips button { border: 0; background: var(--fill); border-radius: 20px; padding: 9px 16px; font-size: 15px; font-weight: 500;
+    max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     transition: background .2s, transform .15s; }
   .chips button:active { transform: scale(.95); }
   .chips button.on { background: var(--accent-strong); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(52,199,89,.3); }
@@ -167,7 +183,8 @@
   .field input, .field select { border: 0; background: none; color: var(--accent); font-size: 17px; text-align: right;
     font-family: inherit; min-width: 0; flex: 1; outline: none; }
   .field select { flex: none; background: var(--fill); color: var(--text); border-radius: 18px; padding: 7px 14px; -webkit-appearance: none; appearance: none; text-align: center; }
-  .field input[type=date], .field input[type=month] { flex: none; background: var(--fill); color: var(--text);
+  .field > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .field input[type=date], .field input[type=month] { flex: none; max-width: 60%; background: var(--fill); color: var(--text);
     border-radius: 18px; padding: 7px 14px; }
   .text-in { width: 100%; border: 0; background: none; font-size: 17px; color: var(--text); font-family: inherit; outline: none; padding: 4px 0; }
   .text-in::placeholder { color: var(--muted); opacity: .7; }
@@ -265,7 +282,7 @@
 
   <div class="section-h">Exportar</div>
   <div class="group">
-    <button class="row link" id="btnCsvMonth">Exportar mes actual a CSV</button>
+    <button class="row link" id="btnCsvMonth">Exportar un mes a CSV…</button>
     <button class="row link" id="btnCsvAll">Exportar todo a CSV</button>
   </div>
   <div class="section-f">El CSV se abre en Excel, Numbers o Google Sheets.</div>
@@ -280,17 +297,17 @@
 
   <div class="section-h"></div>
   <div class="group"><button class="row danger" id="btnWipe">Borrar todos los datos</button></div>
-  <div class="section-f" style="text-align:center;margin-top:24px">Mis Cuentas 3.1</div>
+  <div class="section-f" style="text-align:center;margin-top:24px">Mis Cuentas 3.3</div>
 </section>
 
 <!-- ===================== BARRA DE PESTAÑAS ===================== -->
 <div class="edge-top"></div>
 <button class="fab glass-btn tint" id="fab" aria-label="Añadir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <nav class="tabbar glass">
-  <button class="on" data-tab="vResumen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2.05A10 10 0 1 0 21.95 13H11z"/><path d="M13 2.05V11h8.95A10 10 0 0 0 13 2.05z" opacity=".55"/></svg>Resumen</button>
-  <button data-tab="vMovs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor"/><circle cx="4" cy="12" r="1.3" fill="currentColor"/><circle cx="4" cy="18" r="1.3" fill="currentColor"/></svg>Movimientos</button>
-  <button data-tab="vProg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 12.5v3.5l2 1.2"/></svg>Programados</button>
-  <button data-tab="vAjustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+  <button class="on" data-tab="vResumen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2.05A10 10 0 1 0 21.95 13H11z"/><path d="M13 2.05V11h8.95A10 10 0 0 0 13 2.05z" opacity=".55"/></svg><span class="tl fit" data-fit="8">Resumen</span></button>
+  <button data-tab="vMovs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor"/><circle cx="4" cy="12" r="1.3" fill="currentColor"/><circle cx="4" cy="18" r="1.3" fill="currentColor"/></svg><span class="tl fit" data-fit="8">Movimientos</span></button>
+  <button data-tab="vProg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 12.5v3.5l2 1.2"/></svg><span class="tl fit" data-fit="8">Programados</span></button>
+  <button data-tab="vAjustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="tl fit" data-fit="8">Ajustes</span></button>
 </nav>
 
 <!-- ===================== HOJA: MOVIMIENTO / PROGRAMADO ===================== -->
@@ -336,6 +353,20 @@
 </div>
 
 <!-- ===================== HOJA: CATEGORÍAS ===================== -->
+<div class="sheet-bg" id="monthSheet">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span></span>
+      <h3>Exportar un mes</h3>
+      <button class="glass-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="section-f" style="margin-top:4px">Elige el mes que quieres exportar a CSV.</div>
+      <div id="monthList"></div>
+    </div>
+  </div>
+</div>
+
 <div class="sheet-bg" id="catSheet">
   <div class="sheet">
     <div class="sheet-head">
@@ -512,6 +543,17 @@ function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
 }
+// Reduce el tamaño de letra hasta que el texto quepa en su caja
+function fitText(root = document) {
+  root.querySelectorAll("[data-fit]").forEach(el => {
+    el.style.fontSize = "";
+    if (!el.clientWidth) return;
+    const min = +el.dataset.fit || 10;
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 0.5 && fs > min) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
+}
+window.addEventListener("resize", () => fitText());
 const CHEV = `<svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 
 // Categorías: las borradas se marcan como archivadas para no perder el nombre en movimientos antiguos
@@ -630,14 +672,14 @@ function renderResumen() {
   if (selCat) {
     const c = getCat("gasto", selCat), v = byCat[selCat];
     center = `<div class="tile" style="width:40px;height:40px;margin-bottom:4px">${iconSvg(c.i)}</div><div class="c-lbl">${esc(c.n)}</div>
-      <div class="c-amt num">${fmt(v)}</div><div class="c-sub">${Math.round(v / totalG * 100)} % del gasto</div>`;
+      <div class="c-amt num fit" data-fit="15">${fmt(v)}</div><div class="c-sub">${Math.round(v / totalG * 100)} % del gasto</div>`;
   } else if (B > 0) {
     const left = B - totalG;
-    center = `<div class="c-lbl">Gastado</div><div class="c-amt num">${fmt(totalG)}</div>
-      <div class="c-sub num">de ${fmt(B)}</div>
-      <div class="c-left num ${left >= 0 ? "pos" : "neg"}">${left >= 0 ? `Quedan ${fmt(left)}` : `Te pasas ${fmt(-left)}`}</div>`;
+    center = `<div class="c-lbl">Gastado</div><div class="c-amt num fit" data-fit="15">${fmt(totalG)}</div>
+      <div class="c-sub num fit" data-fit="10">de ${fmt(B)}</div>
+      <div class="c-left num fit ${left >= 0 ? "pos" : "neg"}" data-fit="9">${left >= 0 ? `Quedan ${fmt(left)}` : `Te pasas ${fmt(-left)}`}</div>`;
   } else {
-    center = `<div class="c-lbl">Gastado</div><div class="c-amt num">${fmt(totalG)}</div>
+    center = `<div class="c-lbl">Gastado</div><div class="c-amt num fit" data-fit="15">${fmt(totalG)}</div>
       <div class="c-left" style="color:var(--accent)">Fijar presupuesto</div>`;
   }
   $("#donutCenter").innerHTML = center;
@@ -650,9 +692,9 @@ function renderResumen() {
   // Leyenda
   $("#legend").innerHTML = rows.length ? rows.map(r => `
     <button class="row has-tile" data-sel="${r.c.id}" style="${selCat === r.c.id ? "background:var(--fill)" : ""}">
-      ${tileHtml(r.c)}<div class="main" style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:${r.c.c}"></span><div class="title">${esc(r.c.n)}</div></div>
-      <span class="detail num">${Math.round(r.v / totalG * 100)} %</span>
-      <span class="num" style="font-weight:500">${fmt(r.v)}</span>${CHEV}
+      ${tileHtml(r.c)}<div class="main"><div class="title">${esc(r.c.n)}</div>
+        <div class="sub" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:${r.c.c};width:8px;height:8px"></span><span class="ell">${Math.round(r.v / totalG * 100)} %</span></div></div>
+      <span class="amt">${fmt(r.v)}</span>${CHEV}
     </button>`).join("") : `<div class="empty">Sin gastos este mes.<br>Pulsa + para añadir uno.</div>`;
 
   // Detalle de la categoría seleccionada
@@ -668,7 +710,7 @@ function renderResumen() {
       return `<div class="row"><div class="main"><div class="title">${esc(s ? s.n : "Sin subcategoría")}</div>
         <div style="height:4px;border-radius:2px;background:var(--fill);margin-top:6px;overflow:hidden">
         <div style="height:100%;width:${p}%;background:${c.c}"></div></div></div>
-        <span class="detail num">${p} %</span><span class="num">${fmt(v)}</span></div>`;
+        <span class="detail num">${p} %</span><span class="amt">${fmt(v)}</span></div>`;
     }).join("");
     det.innerHTML = `<div class="section-h">${esc(c.n)} · subcategorías</div><div class="group">${subRows}</div>
       <div class="section-h">${esc(c.n)} · movimientos</div><div class="group">${list.map(txRow).join("")}</div>`;
@@ -677,20 +719,20 @@ function renderResumen() {
   // Totales del mes
   const bal = totalI - totalG;
   $("#monthStats").innerHTML = `
-    <div><div class="l">Ingresos</div><div class="v num pos">${fmt(totalI)}</div></div>
-    <div><div class="l">Gastos</div><div class="v num">${fmt(totalG)}</div></div>
-    <div><div class="l">Ahorro</div><div class="v num ${bal >= 0 ? "pos" : "neg"}">${fmt(bal)}</div></div>`;
+    <div><div class="l">Ingresos</div><div class="v num pos fit" data-fit="11">${fmt(totalI)}</div></div>
+    <div><div class="l">Gastos</div><div class="v num fit" data-fit="11">${fmt(totalG)}</div></div>
+    <div><div class="l">Ahorro</div><div class="v num fit ${bal >= 0 ? "pos" : "neg"}" data-fit="11">${fmt(bal)}</div></div>`;
 }
 $("#donut").addEventListener("click", e => {
   const s = e.target.closest(".seg"); if (!s) return;
-  selCat = selCat === s.dataset.cat ? null : s.dataset.cat; renderResumen();
+  selCat = selCat === s.dataset.cat ? null : s.dataset.cat; renderResumen(); fitText();
 });
 $("#legend").addEventListener("click", e => {
   const b = e.target.closest("[data-sel]"); if (!b) return;
-  selCat = selCat === b.dataset.sel ? null : b.dataset.sel; renderResumen();
+  selCat = selCat === b.dataset.sel ? null : b.dataset.sel; renderResumen(); fitText();
   if (selCat) $("#catDetail").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$("#donutCenter").onclick = () => { if (selCat) { selCat = null; renderResumen(); } else editBudget(); };
+$("#donutCenter").onclick = () => { if (selCat) { selCat = null; renderResumen(); fitText(); } else editBudget(); };
 
 /* =========================================================
    MOVIMIENTOS
@@ -702,7 +744,7 @@ function txRow(t) {
   const subtitle = [L.s ? L.c.n : "", t.note].filter(Boolean).join(" · ");
   return `<button class="row has-tile" data-tx="${t.id}">${tileHtml(L.c)}
     <div class="main"><div class="title">${esc(L.title)}${rec}</div>${subtitle ? `<div class="sub">${esc(subtitle)}</div>` : ""}</div>
-    <span class="num ${t.type === "ingreso" ? "pos" : ""}" style="font-weight:500">${sign}${fmt(t.amount)}</span></button>`;
+    <span class="amt ${t.type === "ingreso" ? "pos" : ""}">${sign}${fmt(t.amount)}</span></button>`;
 }
 function renderMovs() {
   let txs = monthTx().filter(t => movFilter === "all" || t.type === movFilter)
@@ -715,7 +757,7 @@ function renderMovs() {
       day = t.date;
       const d = new Date(t.date + "T12:00:00");
       const dayTotal = txs.filter(x => x.date === day).reduce((a, x) => a + (x.type === "ingreso" ? x.amount : -x.amount), 0);
-      html += `<div class="section-h" style="display:flex;justify-content:space-between"><span>${d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" })}</span><span class="num">${fmt(dayTotal)}</span></div><div class="group">`;
+      html += `<div class="section-h" style="display:flex;justify-content:space-between;gap:10px"><span class="ell">${cap(d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" }))}</span><span class="num">${fmt(dayTotal)}</span></div><div class="group">`;
     }
     html += txRow(t);
   }
@@ -753,7 +795,7 @@ function renderProg() {
       return `<button class="row has-tile" data-rec="${r.id}" style="${r.active ? "" : "opacity:.5"}">${tileHtml(c)}
         <div class="main"><div class="title">${esc(s ? s.n : c.n)}${r.note ? ` · ${esc(r.note)}` : ""}</div>
         <div class="sub">Día ${r.day} · ${esc(when)}</div></div>
-        <span class="num ${type === "ingreso" ? "pos" : ""}" style="font-weight:500">${fmt(r.amount)}</span>${CHEV}</button>`;
+        <span class="amt ${type === "ingreso" ? "pos" : ""}">${fmt(r.amount)}</span>${CHEV}</button>`;
     }).join("");
     html += `</div><div class="section-f">Total al mes: <b class="num">${fmt(total)}</b></div>`;
   }
@@ -811,6 +853,12 @@ function updateRecHint() {
     : "";
 }
 $("#fDay").onchange = updateRecHint;
+function fitAmount() {
+  const el = $("#fAmount"); el.style.fontSize = "";
+  const len = (el.value || el.placeholder).length;
+  el.style.fontSize = Math.max(28, Math.min(56, Math.floor(el.clientWidth / (len * 0.62)))) + "px";
+}
+$("#fAmount").addEventListener("input", fitAmount);
 
 function openForm(mode, item, presetType) {
   F = { mode, type: item ? item.type : (presetType || "gasto"), catId: item ? item.catId : null,
@@ -830,6 +878,7 @@ function openForm(mode, item, presetType) {
   setFormType(F.type);
   updateRecHint();
   $("#formSheet").classList.add("open");
+  requestAnimationFrame(fitAmount);
   $("#formSheet .sheet-body").scrollTop = 0;
 }
 $("#fab").onclick = () => curTab === "vProg" ? openForm("rec", null) : openForm("tx", null, movFilter === "ingreso" && curTab === "vMovs" ? "ingreso" : "gasto");
@@ -899,8 +948,8 @@ function renderCatEditor() {
       <div class="row has-tile">
         <button style="background:none;border:0;padding:0;position:relative" data-pick="${c.id}" aria-label="Cambiar icono">${tileHtml(c)}
           <span class="dot" style="background:${c.c};position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border:2px solid var(--card)"></span></button>
-        <button class="main" style="background:none;border:0;text-align:left;padding:0;font-weight:600" data-ren="${c.id}">${esc(c.n)}</button>
-        <button class="nav-btn" style="color:var(--red);font-size:15px" data-delcat="${c.id}">Eliminar</button>
+        <button class="main ell" style="background:none;border:0;text-align:left;padding:0;font-weight:600" data-ren="${c.id}">${esc(c.n)}</button>
+        <button class="nav-btn" style="color:var(--red);font-size:15px;flex:none" data-delcat="${c.id}">Eliminar</button>
       </div>
       ${edOpen === c.id ? `<div class="picker">
         <div class="lbl">Icono</div><div class="icon-grid">${ICON_KEYS.map(k => `<button data-seticon="${c.id}|${k}" class="${k === c.i ? "on" : ""}">${iconSvg(k)}</button>`).join("")}</div>
@@ -909,7 +958,7 @@ function renderCatEditor() {
       ${liveSubs(c).map(s => `
         <div class="row indent" style="padding-left:28px">
           <button class="sub-del" data-delsub="${c.id}|${s.id}" aria-label="Eliminar subcategoría">${MINUS}</button>
-          <button class="main" style="background:none;border:0;text-align:left;padding:0" data-rensub="${c.id}|${s.id}">${esc(s.n)}</button>
+          <button class="main ell" style="background:none;border:0;text-align:left;padding:0" data-rensub="${c.id}|${s.id}">${esc(s.n)}</button>
         </div>`).join("")}
       <button class="row link indent" style="padding-left:28px;font-size:15px" data-addsub="${c.id}">＋ Añadir subcategoría</button>
     </div>`).join("");
@@ -991,10 +1040,10 @@ async function shareOrDownload(filename, content, mime) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-function exportCsv(onlyMonth) {
+function exportCsv(mk) {
   const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
   const lines = [["Fecha", "Tipo", "Categoría", "Subcategoría", "Importe", "Nota", "Programado"].join(";")];
-  const list = (onlyMonth ? monthTx() : db.tx).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const list = (mk ? monthTx(mk) : db.tx).slice().sort((a, b) => a.date.localeCompare(b.date));
   if (!list.length) return toast("No hay movimientos que exportar");
   for (const t of list) {
     const L = txLabel(t);
@@ -1002,10 +1051,33 @@ function exportCsv(onlyMonth) {
     lines.push([t.date, t.type === "gasto" ? "Gasto" : "Ingreso", q(L.c.n), q(L.s ? L.s.n : ""), v, q(t.note), t.recId ? "Sí" : "No"].join(";"));
   }
   // BOM + ";" para que Excel en español lo abra bien
-  shareOrDownload(`miscuentas-${onlyMonth ? cur : todayStr()}.csv`, "﻿" + lines.join("\r\n"), "text/csv");
+  shareOrDownload(`miscuentas-${mk || "todo-" + todayStr()}.csv`, "﻿" + lines.join("\r\n"), "text/csv");
 }
-$("#btnCsvMonth").onclick = () => exportCsv(true);
-$("#btnCsvAll").onclick = () => exportCsv(false);
+$("#btnCsvMonth").onclick = () => {
+  // Meses con movimientos, del más reciente al más antiguo, agrupados por año
+  const by = {};
+  for (const t of db.tx) {
+    const mk = t.date.slice(0, 7);
+    by[mk] = by[mk] || { n: 0, inc: 0, out: 0 };
+    by[mk].n++; t.type === "ingreso" ? by[mk].inc += t.amount : by[mk].out += t.amount;
+  }
+  const mks = Object.keys(by).sort().reverse();
+  if (!mks.length) return toast("No hay movimientos que exportar");
+  let html = "", year = null;
+  for (const mk of mks) {
+    const y = mk.slice(0, 4);
+    if (y !== year) { if (year) html += "</div>"; year = y; html += `<div class="section-h">${y}</div><div class="group">`; }
+    const m = by[mk];
+    const name = cap(new Date(mk + "-15T12:00:00").toLocaleDateString("es-ES", { month: "long" }));
+    html += `<button class="row" data-exp="${mk}"><div class="main"><div class="title">${name}</div>
+      <div class="sub">${[`${m.n} mov.`, m.inc ? `<span class="pos">+${fmt(m.inc)}</span>` : "", m.out ? `−${fmt(m.out)}` : ""].filter(Boolean).join(" · ")}</div></div>
+      <svg viewBox="0 0 24 24" style="width:22px;height:22px;flex:none;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button>`;
+  }
+  $("#monthList").innerHTML = html + "</div>";
+  $("#monthSheet").classList.add("open"); $("#monthSheet .sheet-body").scrollTop = 0;
+};
+$("#monthList").onclick = e => { const b = e.target.closest("[data-exp]"); if (b) exportCsv(b.dataset.exp); };
+$("#btnCsvAll").onclick = () => exportCsv(null);
 $("#btnBackup").onclick = () => shareOrDownload(`miscuentas-copia-${todayStr()}.json`, JSON.stringify(db, null, 1), "application/json");
 $("#btnRestore").onclick = () => $("#fileRestore").click();
 $("#fileRestore").onchange = async e => {
@@ -1044,6 +1116,7 @@ function renderAll() {
   if (curTab === "vMovs") renderMovs();
   if (curTab === "vProg") renderProg();
   if (curTab === "vAjustes") renderAjustes();
+  fitText();
 }
 runRecurring();
 renderAll();
