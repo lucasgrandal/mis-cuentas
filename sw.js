@@ -1,6 +1,6 @@
 // Service worker: permite que la app funcione sin conexión.
 // Si cambias index.html, sube el número de versión para que el iPhone descargue la nueva.
-const CACHE = "miscuentas-v1";
+const CACHE = "miscuentas-v4";
 const FILES = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
